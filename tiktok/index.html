@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorización de TikTok</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; padding: 0 16px; line-height: 1.6; color: #222; background: #fdfaf3; }
+  textarea { width: 100%; height: 120px; font-family: monospace; font-size: 13px; }
+  button { margin-top: 8px; padding: 8px 16px; font-size: 16px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Autorización de TikTok recibida</h1>
+<p>Copia esta dirección completa y pégala en la ventana negra donde se está ejecutando <code>subir.py</code>.</p>
+<!-- La dirección solo se muestra en esta pantalla: esta página no la envía a ningún sitio. -->
+<textarea id="url" readonly></textarea>
+<button id="copiar">Copiar</button> <span id="ok"></span>
+<script>
+  const t = document.getElementById('url');
+  t.value = location.href;
+  document.getElementById('copiar').onclick = () => {
+    t.select();
+    navigator.clipboard.writeText(t.value).then(() => document.getElementById('ok').textContent = 'Copiado ✔');
+  };
+</script>
+</body>
+</html>
